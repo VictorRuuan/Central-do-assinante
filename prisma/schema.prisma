@@ -1,0 +1,104 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  ATENDIMENTO
+  VENDEDOR
+  ASSINANTE
+}
+
+enum DocumentStatus {
+  PENDENTE
+  APROVADO
+  REPROVADO
+  REENVIO_SOLICITADO
+}
+
+model User {
+  id             String           @id @default(cuid())
+  name           String
+  cpfCnpj        String           @unique
+  email          String?          @unique
+  phone          String?
+  passwordHash   String?
+  role           Role             @default(ASSINANTE)
+  ixcCustomerId  String?
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  documents      DocumentUpload[] @relation("UserDocuments")
+  reviewedDocs   DocumentUpload[] @relation("ReviewedDocuments")
+  auditLogs      AuditLog[]
+  customerCache  CustomerCache?
+
+  @@index([cpfCnpj])
+  @@index([ixcCustomerId])
+}
+
+model DocumentUpload {
+  id               String         @id @default(cuid())
+  userId           String
+  documentFrontUrl String
+  documentBackUrl  String
+  selfieUrl        String
+  status           DocumentStatus @default(PENDENTE)
+  reviewedById     String?
+  rejectionReason  String?
+  createdAt        DateTime       @default(now())
+  reviewedAt       DateTime?
+  user             User           @relation("UserDocuments", fields: [userId], references: [id])
+  reviewedBy       User?          @relation("ReviewedDocuments", fields: [reviewedById], references: [id])
+
+  @@index([userId])
+  @@index([status])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  action    String
+  entity    String
+  entityId  String?
+  ip        String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([entity, entityId])
+}
+
+model IxcSyncLog {
+  id              String   @id @default(cuid())
+  endpoint        String
+  method          String
+  status          Int
+  requestPayload  Json?
+  responsePayload Json?
+  createdAt       DateTime @default(now())
+
+  @@index([endpoint])
+  @@index([createdAt])
+}
+
+model CustomerCache {
+  id                  String    @id @default(cuid())
+  userId              String    @unique
+  ixcCustomerId       String
+  contractStatus      String
+  planName            String
+  downloadSpeed       Int
+  uploadSpeed         Int
+  installationAddress String
+  pppoeLogin          String?
+  lastSyncAt          DateTime?
+  user                User      @relation(fields: [userId], references: [id])
+
+  @@index([ixcCustomerId])
+}
