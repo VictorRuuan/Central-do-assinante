@@ -1,5 +1,5 @@
 import { CreditCard, FileCheck2, FileText, Headphones, Wifi } from "lucide-react";
-import { AppShell } from "@/components/layout/app-shell";
+import { DemoShell } from "@/components/layout/demo-shell";
 import { PageHeader } from "@/components/layout/page-header";
 import { QuickAction } from "@/components/dashboard/quick-action";
 import { Card } from "@/components/ui/card";
@@ -16,19 +16,19 @@ export default async function DashboardPage() {
   const openInvoice = invoices.find((invoice) => invoice.status === "ABERTO");
 
   return (
-    <AppShell>
+    <DemoShell>
       <PageHeader
         title={`Ola, ${mockSubscriber.name.split(" ")[0]}`}
         description="Resumo da sua assinatura, faturas e documentos."
       />
 
       <div className="grid gap-4 lg:grid-cols-[1.4fr_0.8fr]">
-        <Card className="bg-slate-950 text-white">
-          <p className="text-sm text-slate-300">Plano atual</p>
+        <Card className="bg-gradient-to-br from-brand-600 to-brand-950 text-white">
+          <p className="text-sm text-brand-100">Plano atual</p>
           <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <h2 className="text-3xl font-bold">{plan.name}</h2>
-              <p className="mt-2 text-slate-300">
+              <p className="mt-2 text-brand-100">
                 {plan.downloadSpeed} mega download / {plan.uploadSpeed} mega upload
               </p>
             </div>
@@ -104,6 +104,6 @@ export default async function DashboardPage() {
           </div>
         </div>
       </Card>
-    </AppShell>
+    </DemoShell>
   );
 }

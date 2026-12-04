@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { formatDate } from "@/lib/utils";
@@ -16,8 +15,18 @@ export function ContractCard({ contract }: { contract: Contract }) {
         </p>
       </div>
       <div className="flex flex-col gap-2 sm:min-w-44">
-        <Button variant="secondary">Visualizar</Button>
-        {contract.signatureUrl ? <Button>Assinar</Button> : null}
+        {contract.viewUrl === "#" ? (
+          <details className="rounded-lg border border-brand-100 px-3 py-2 text-sm">
+            <summary className="cursor-pointer font-semibold text-brand-700">Visualizar resumo</summary>
+            <p className="mt-2">{contract.title}</p>
+            <p className="mt-1 text-slate-600">Documento de demonstração.</p>
+          </details>
+        ) : (
+          contract.viewUrl && <a className="font-semibold text-brand-700" href={contract.viewUrl}>Visualizar</a>
+        )}
+        {contract.signatureUrl && contract.signatureUrl !== "#" && (
+          <a className="rounded-lg bg-brand-600 px-4 py-2 text-center text-sm font-semibold text-white" href={contract.signatureUrl}>Assinar</a>
+        )}
       </div>
     </Card>
   );

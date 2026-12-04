@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { AppShell } from "@/components/layout/app-shell";
+import { DemoShell } from "@/components/layout/demo-shell";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card } from "@/components/ui/card";
-import { mockDocuments } from "@/lib/mock-data";
+import { getDemoDocuments } from "@/lib/demo-documents";
 
-export default function AdminPage() {
-  const pendingCount = mockDocuments.filter((document) => document.status === "PENDENTE").length;
+export default async function AdminPage() {
+  const documents = await getDemoDocuments();
+  const pendingCount = documents.filter((document) => document.status === "PENDENTE").length;
 
   return (
-    <AppShell>
+    <DemoShell role="admin">
       <PageHeader
         title="Painel interno"
         description="Base inicial para atendimento, documentos, clientes e auditoria."
@@ -24,14 +25,10 @@ export default function AdminPage() {
         <Link href="/admin/clientes">
           <Card>
             <p className="text-sm text-slate-500">Clientes mockados</p>
-            <p className="mt-2 text-3xl font-bold text-slate-950">2</p>
+            <p className="mt-2 text-3xl font-bold text-slate-950">1</p>
           </Card>
         </Link>
-        <Card>
-          <p className="text-sm text-slate-500">Logs basicos</p>
-          <p className="mt-2 text-3xl font-bold text-slate-950">0</p>
-        </Card>
       </div>
-    </AppShell>
+    </DemoShell>
   );
 }

@@ -3,5 +3,5 @@ import { clearSession } from "@/lib/auth";
 
 export async function POST() {
   await clearSession();
-  return NextResponse.json({ ok: true });
+  return new NextResponse(null, { status: 303, headers: { Location: "/login" } });
 }

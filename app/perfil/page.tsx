@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/layout/app-shell";
+import { DemoShell } from "@/components/layout/demo-shell";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card } from "@/components/ui/card";
 import { mockSubscriber } from "@/lib/mock-data";
@@ -8,7 +8,7 @@ export default async function PerfilPage() {
   const plan = await ixc.getCustomerPlan(mockSubscriber.ixcCustomerId);
 
   return (
-    <AppShell>
+    <DemoShell>
       <PageHeader
         title="Perfil e plano"
         description="Dados cadastrais e informacoes tecnicas principais do assinante."
@@ -59,6 +59,6 @@ export default async function PerfilPage() {
           </dl>
         </Card>
       </div>
-    </AppShell>
+    </DemoShell>
   );
 }

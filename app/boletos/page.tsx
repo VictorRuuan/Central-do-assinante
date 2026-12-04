@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/layout/app-shell";
+import { DemoShell } from "@/components/layout/demo-shell";
 import { PageHeader } from "@/components/layout/page-header";
 import { InvoiceCard } from "@/components/boletos/invoice-card";
 import { ixc } from "@/lib/ixc";
@@ -10,7 +10,7 @@ export default async function BoletosPage() {
   const paidInvoices = invoices.filter((invoice) => invoice.status === "PAGO");
 
   return (
-    <AppShell>
+    <DemoShell>
       <PageHeader
         title="Boletos e faturas"
         description="Faturas abertas, historico de pagamento e opcoes de copia para PIX ou codigo de barras."
@@ -29,6 +29,6 @@ export default async function BoletosPage() {
           <InvoiceCard invoice={invoice} key={invoice.id} />
         ))}
       </section>
-    </AppShell>
+    </DemoShell>
   );
 }

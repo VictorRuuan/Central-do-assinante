@@ -5,8 +5,9 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Central do Assinante",
-  description: "Central personalizada para assinantes de provedor de internet.",
+  title: "Central do Assinante | VOY Internet",
+  description: "Consulte seu plano, boletos e documentos na Central do Assinante da VOY Internet.",
+  icons: { icon: "/voy-internet.png" },
 };
 
 export default function RootLayout({

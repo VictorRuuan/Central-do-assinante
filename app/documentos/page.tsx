@@ -1,32 +1,40 @@
 import { UploadBox } from "@/components/documentos/upload-box";
-import { AppShell } from "@/components/layout/app-shell";
+import { DemoShell } from "@/components/layout/demo-shell";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { StatusBadge } from "@/components/ui/status-badge";
-import { mockDocuments, mockSubscriber } from "@/lib/mock-data";
+import { getDemoDocuments } from "@/lib/demo-documents";
+import { mockSubscriber } from "@/lib/mock-data";
 import { formatDate } from "@/lib/utils";
+import { submitDemoDocuments } from "./actions";
 
-export default function DocumentosPage() {
-  const documents = mockDocuments.filter((document) => document.userId === mockSubscriber.id);
+export default async function DocumentosPage({ searchParams }: { searchParams: Promise<{ envio?: string }> }) {
+  const [{ envio }, allDocuments] = await Promise.all([searchParams, getDemoDocuments()]);
+  const documents = allDocuments.filter((document) => document.userId === mockSubscriber.id);
 
   return (
-    <AppShell>
+    <DemoShell>
       <PageHeader
         title="Documentos"
-        description="Envie documento de identificacao e selfie. A equipe interna valida antes de qualquer integracao com o IXC."
+        description="Simule o envio de documentos usando arquivos de exemplo. O histórico fica neste navegador."
       />
 
       <Card>
         <h2 className="text-lg font-semibold text-slate-950">Novo envio</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
-          <UploadBox description="Imagem ou PDF da frente do documento." title="Frente do RG/CNH" />
-          <UploadBox description="Imagem ou PDF do verso do documento." title="Verso do RG/CNH" />
-          <UploadBox description="Selfie segurando o documento." title="Selfie com documento" />
-        </div>
-        <div className="mt-5 flex justify-end">
-          <Button>Enviar para analise</Button>
-        </div>
+        {envio === "registrado" && (
+          <p className="mt-2 text-sm text-brand-700" role="status">Envio de demonstração registrado.</p>
+        )}
+        <form action={submitDemoDocuments}>
+          <div className="mt-4 grid gap-4 md:grid-cols-3">
+            <UploadBox description="Imagem ou PDF da frente do documento." title="Frente do RG/CNH" />
+            <UploadBox description="Imagem ou PDF do verso do documento." title="Verso do RG/CNH" />
+            <UploadBox description="Selfie segurando o documento." title="Selfie com documento" />
+          </div>
+          <div className="mt-5 flex justify-end">
+            <Button type="submit">Enviar para análise</Button>
+          </div>
+        </form>
       </Card>
 
       <section className="mt-8 space-y-3">
@@ -42,10 +50,13 @@ export default function DocumentosPage() {
                 <p className="mt-1 text-sm text-red-600">{document.rejectionReason}</p>
               ) : null}
             </div>
-            <Button variant="secondary">Ver detalhes</Button>
+            <details className="rounded-lg border border-brand-100 px-3 py-2 text-sm">
+              <summary className="cursor-pointer font-semibold text-brand-700">Ver detalhes</summary>
+              <p className="mt-2">Envio de demonstração de {document.customerName}.</p>
+            </details>
           </Card>
         ))}
       </section>
-    </AppShell>
+    </DemoShell>
   );
 }
