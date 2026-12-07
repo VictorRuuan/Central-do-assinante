@@ -1,13 +1,14 @@
 import {
-  mockContracts,
-  mockInvoices,
-  mockPlan,
-  mockSignatureDocuments,
-  mockSubscriber,
+  mockContracts, //CONTRATOS SIMULADOS PARA TESTES
+  mockInvoices, //FATURAS SIMULADAS PARA TESTES
+  mockPlan, //PLANO SIMULADO PARA TESTES
+  mockSignatureDocuments, //DOCUMENTOS DE ASSINATURA SIMULADOS PARA TESTES
+  mockSubscriber, //ASSINANTE SIMULADO PARA TESTES
+
 } from "@/lib/mock-data";
 import type { Invoice } from "@/types/invoice";
-import type {
-  Contract,
+import type { 
+  Contract, 
   CustomerPlan,
   SignatureDocument,
   SupportTicketInput,
