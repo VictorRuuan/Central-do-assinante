@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { VoyLogo } from "@/components/layout/voy-logo";
 import { Button } from "@/components/ui/button";
@@ -10,16 +11,22 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   const { erro } = await searchParams;
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-brand-700 px-4 py-10">
+    <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-brand-700 px-4 py-6 sm:py-10 lg:flex-row lg:gap-12">
+      <Image
+        alt=""
+        className="h-auto w-32 shrink-0 sm:w-40 lg:w-[min(35vw,26rem)]"
+        height={800}
+        priority
+        sizes="(min-width: 1190px) 416px, (min-width: 1024px) 35vw, (min-width: 640px) 160px, 128px"
+        src="/mascote-voy.webp"
+        width={800}
+      />
       <Card className="w-full max-w-md overflow-hidden rounded-2xl border-brand-500 p-0">
         <header className="bg-gradient-to-br from-brand-700 to-brand-950 px-6 py-6 text-center text-white">
           <div className="mb-3 flex justify-center">
             <VoyLogo size={88} />
           </div>
           <h1 className="text-2xl font-bold">Central do Assinante</h1>
-          <p className="mt-2 text-sm text-brand-100">
-            Use uma das contas fictícias abaixo para testar a Central.
-          </p>
         </header>
 
         <div className="p-6 sm:p-8">
