@@ -1,3 +1,6 @@
+// lib: SERVE PARA REUTILIZAR O CÓDIGO DE PRONTO EM VEZ DE ESCREVER TUDO DO ZERO
+
+
 import { cookies } from "next/headers";
 import { mockSubscriber } from "@/lib/mock-data";
 
