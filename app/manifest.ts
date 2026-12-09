@@ -2,18 +2,18 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Central do Assinante",
-    short_name: "Central",
-    description: "Central personalizada para assinantes de internet.",
+    name: "Central do Assinante | VOY Internet",
+    short_name: "Central VOY",
+    description: "Central do Assinante da VOY Internet.",
     start_url: "/dashboard",
     display: "standalone",
-    background_color: "#f8fafc",
-    theme_color: "#2151ba",
+    background_color: "#f1f6ff",
+    theme_color: "#2244c7",
     icons: [
       {
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
+        src: "/voy-internet.png",
+        sizes: "512x512",
+        type: "image/png",
       },
     ],
   };

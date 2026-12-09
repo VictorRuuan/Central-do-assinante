@@ -1,5 +1,5 @@
 import { ContractCard } from "@/components/contratos/contract-card";
-import { AppShell } from "@/components/layout/app-shell";
+import { DemoShell } from "@/components/layout/demo-shell";
 import { PageHeader } from "@/components/layout/page-header";
 import { Card } from "@/components/ui/card";
 import { ixc } from "@/lib/ixc";
@@ -12,7 +12,7 @@ export default async function ContratosPage() {
   ]);
 
   return (
-    <AppShell>
+    <DemoShell>
       <PageHeader
         title="Contratos e termos"
         description="Contratos ativos, termos e documentos pendentes de assinatura."
@@ -22,8 +22,7 @@ export default async function ContratosPage() {
         <Card className="mb-6 border-amber-200 bg-amber-50">
           <h2 className="font-semibold text-amber-900">Assinatura pendente</h2>
           <p className="mt-1 text-sm text-amber-800">
-            Existem documentos aguardando assinatura. Nesta fase, o botao deve redirecionar
-            para o fluxo oficial do IXC Assina quando o link real estiver disponivel.
+            Os contratos de demonstração estão disponíveis para consulta. A assinatura será feita pelo IXC Assina quando houver um link oficial.
           </p>
         </Card>
       ) : null}
@@ -33,6 +32,6 @@ export default async function ContratosPage() {
           <ContractCard contract={contract} key={contract.id} />
         ))}
       </section>
-    </AppShell>
+    </DemoShell>
   );
 }

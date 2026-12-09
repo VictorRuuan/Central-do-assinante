@@ -10,15 +10,16 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50: "#eff6ff",
-          100: "#dbeafe",
-          500: "#2563eb",
-          600: "#1d4ed8",
-          700: "#1e40af",
+          50: "#f1f6ff",
+          100: "#dae8ff",
+          500: "#2557e5",
+          600: "#2244c7",
+          700: "#1c319e",
+          950: "#101449",
         },
       },
       boxShadow: {
-        soft: "0 10px 30px rgba(15, 23, 42, 0.08)",
+        soft: "0 10px 30px rgba(16, 20, 73, 0.08)",
       },
     },
   },
