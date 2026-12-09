@@ -1,13 +1,18 @@
-generator client {
+/// CONFIGURAÇÃO DE INFRAESTRUTURA
+
+generator client {          /// É O TRADUTOR, ELE QUEM AVISA AO PRISMA PARA GERAR UM CÓDIGO EM JAVASCRIPT/TYPESCRIPT QUE PERMITA SEU NEXT.JS CONVERSAR COM O BANCO DE DADOS DE UMA FORMA FÁCIL                                   
   provider = "prisma-client-js"
 }
 
-datasource db {
-  provider = "postgresql"
-  url      = env("DATABASE_URL")
-}
+datasource db {             /// É A TOMADA ONDE ONDE O SISTEMA SE CONECTA. ELE DIZ QUE O BD USADO É O postgresql.
+  provider = "postgresql"   /// DEFINE QUE O BANCO DE DADOS ALVO DO SEU BLOCO datasource no schema.prisma É O postgresql
+  url      = env("DATABASE_URL") /// O ENDEREÇO SECRETO COM USUÁRIO E SENHA PARA ENTRAR NELE ESTÁ GUARDADO EM UMA VARIÁVEL DE AMBIENTE CHAMADA DATABASE_URL (DENTRO DO ARQUIVO .env).
 
-enum Role {
+} /// CONFIGURAÇÃO DE INFRAESTRUTURA
+
+
+
+enum Role { 
   ADMIN
   ATENDIMENTO
   VENDEDOR
@@ -19,10 +24,10 @@ enum DocumentStatus {
   APROVADO
   REPROVADO
   REENVIO_SOLICITADO
-}
-
+}                                         
+                                                                                       
 /// MODELO DO USUÁRIO. INFORMAÇÕES DO CLIENTE:
-model User {   
+model User {                             
   id             String           @id @default(cuid()) /// @default(cuid()) FAZ COM QUE O SISTEMA CRIE UM CÓDIGO ALEATÓRIO AUTOMÁTICO TODA VEZ QUE ALGUÉM SE CADASTRA.
   name           String
   cpfCnpj        String           @unique /// USER USA cpfCnpj COMO CHAVE PRINCIPAL (@unique) NÃO PERMITE DUAS CHAVES COM O MESMO IDENTIFICAR, ELA É ÚNICA!
@@ -35,12 +40,12 @@ model User {
   ixcCustomerId  String?          /// A PONTE DE INTEGRAÇÃO, GUARDA O CÓDIGO DE IDENTIFICAÇÃO QUE O CLIENTE TEM NO SISTEMA IXC.
 
   /// HISTÓRICO E CONEXÕES (O QUE FAZ ELA FAZ NO SISTEMA)
-  createdAt      DateTime         @default(now()) /// SÃO CARIMBOS DE DATA E HORA AUTOMÁTICOS. O SISTEMA ANOTA-
+  createdAt      DateTime         @default(now()) /// SÃO CARIMBOS DE DATA E HORA AUTOMÁTICOS. O SISTEMA ANOTA- 
   updatedAt      DateTime         @updatedAt      /// SOZINHO O MOMENTO EXATO QUE FOI CRIADA A CONTA E ÚLTIMA VEZ EM QUE O DADO FOI ALTERADO.
   documents      DocumentUpload[] @relation("UserDocuments") /// CONECTAM O USUÁRIO À TABELA DE ENVIO DE DOCUMEN-
   reviewedDocs   DocumentUpload[] @relation("ReviewedDocuments") /// TOS (DocumentUpload), MAS COM DUAS VISÕES DIFERENTES:
                                                                 /// documents: OS DOCUMENTOS QUE O PRÓPRIO USUÁRIO ENVIOU (RG/CNH).
-                                                                /// ReviewedDocuments: OS DOCUMENTOS QUE ESSE USUÁRIO ANALISOU E APROVOU/REPROVOU.   
+                                                                /// ReviewedDocuments: ATENDENTE/SUPORTE QUE ANALISA OS DOCUMENTOS QUE ESSE USUÁRIO MANDOU. APROVANDO/REPROVANDO.   
   auditLogs      AuditLog[]       /// CRIA UM HISTÓRICO IMPORTANTE DE SEGURANÇA DE TODAS AS AÇÕES QUE O USUÁRIO REALIZOU NO SISTEMA.                               
   customerCache  CustomerCache?   /// GUARDA OS DADOS TEMPORÁRIOS PUXADOS DO IXC PARA O SISTEMA CARREGAR MAIS RÁPIDO.                           
 
